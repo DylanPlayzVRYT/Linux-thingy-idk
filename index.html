@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux VM</title>
+    <style>
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #screen {
+            width: 800px;
+            height: 600px;
+            border: 2px solid #0f0;
+        }
+        #controls {
+            margin-top: 1em;
+        }
+        button {
+            background: #0f0;
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 8px 12px;
+            margin: 4px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #6f6;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="screen"></canvas>
+    <div id="controls">
+        <button onclick="emulator.restart"()>Restart</button>
+        <button onclick="emulator.stop"()>Shutdown</button>
+    </div>
+
+    <script src="https://copy.sh/v86/build/v86_all.js"></script>
+    <script>
+        const emulator = new V86({
+            wasm_path: "https://copy.sh/v86/build/v86.wasm",
+            memory_size: 256 * 1024 * 1024,
+            vga_memory_size: 8 * 1024 * 1024,
+            screen_container: document.getElementById("screen"),
+            bios: { url: "https://copy.sh/v86/bios/seabios.bin" },
+            vga_bios: { url: "https://copy.sh/v86/build/vgabios.html" },
+            cdrom: {url: "https://copy.sh/v86/images/linux.iso" },
+            autostart: true,
+        });
+    </script>
+</body>
+</html>
